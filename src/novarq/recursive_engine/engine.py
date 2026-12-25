@@ -109,7 +109,21 @@ def diagnose(obs: Observation, baseline: Observation | None = None) -> list[Weak
         return w
     syn = obs.report["memory_and_reasoning"]
     cross = syn["summary"]["cross_segment_exact_match"] or 0.0
-    if cross < 0.5:
+    within = syn["summary"].get("within_segment_exact_match")
+    if within is not None and within < 0.5:
+        # the control condition (fact and question in the same segment, no memory needed) also fails:
+        # the copy/retrieval skill itself is not learned, so memory capacity is not the bottleneck
+        w.append(
+            Weakness(
+                "retrieval_skill_not_learned",
+                "memory",
+                "within_segment_exact_match",
+                within,
+                0.5,
+                f"same-segment control recall EM {within:.3f} < 0.5 (cross-segment {cross:.3f})",
+            )
+        )
+    elif cross < 0.5:
         w.append(
             Weakness(
                 "poor_memory_retrieval",
@@ -204,7 +218,24 @@ def hypothesize(weaknesses: list[Weakness], parent_cfg: dict[str, Any]) -> list[
     mem = parent_cfg["model"].get("memory", {})
     for w in weaknesses:
         hid = f"H-{w.code}"
-        if w.code in ("poor_memory_retrieval", "memory_interference") and arch != "baseline":
+        if w.code == "retrieval_skill_not_learned":
+            frac = float(parent_cfg["data"].get("recall_fraction", 0.25))
+            if frac < 0.5:
+                new_frac = min(0.5, round(frac * 2, 3))
+                hs.append(
+                    Hypothesis(
+                        hid,
+                        w.code,
+                        w.evidence,
+                        {"data.recall_fraction": new_frac},
+                        f"Raising the share of recall documents {frac}->{new_frac} (same token budget) gives the "
+                        "model enough supervision to learn in-context retrieval; cross-segment EM rises by >= 0.05",
+                        "val cross-segment and same-segment recall EM, paired bootstrap vs parent",
+                        "LM loss on stories may rise because fewer story tokens are seen",
+                        f"one run with the parent's step budget ({parent_cfg['train']['max_steps']} steps), CPU",
+                    )
+                )
+        elif w.code in ("poor_memory_retrieval", "memory_interference") and arch != "baseline":
             k = int(mem.get("num_slots", 16))
             if k < 32:
                 hs.append(
