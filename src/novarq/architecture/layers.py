@@ -61,9 +61,9 @@ class Block(nn.Module):
         self.drop = nn.Dropout(dropout)
 
     def forward(self, x: Tensor) -> Tensor:
-        x = x + self.drop(self.attn(self.ln1(x)))
-        x = x + self.ff(self.ln2(x))
-        return x
+        h: Tensor = x + self.drop(self.attn(self.ln1(x)))
+        out: Tensor = h + self.ff(self.ln2(h))
+        return out
 
 
 def init_weights(module: nn.Module, n_layers: int) -> None:
