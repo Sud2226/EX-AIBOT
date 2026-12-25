@@ -191,8 +191,9 @@ validation report:
 * Fault-injection coverage: NaN loss, exploding gradients, simulated GPU OOM, truncated and
   corrupt checkpoints, interrupted training (bit-exact resume), missing data, vocab mismatch,
   tampered audit log, tampered tokenizer.
-* GitHub Actions CI is configured (`.github/workflows/ci.yml`). Its result on GitHub is reported
-  with the pull request.
+* GitHub Actions CI (`.github/workflows/ci.yml`, Python 3.11, CPU torch) **passed** on commit
+  `f1a14b3`. The first two CI runs failed one mypy check (a torch-version typing difference in
+  `Block.forward`), which was fixed rather than suppressed.
 
 ## 18. Known issues
 
