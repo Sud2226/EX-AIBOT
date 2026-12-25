@@ -31,6 +31,12 @@
   confidence) is **not implemented**. The model is far too small for it to be meaningful. Only
   next-token generation with sampling controls exists.
 
+## Measurement
+
+* Efficiency metrics inside per-run evaluation reports were measured while other jobs shared the
+  CPU and are unreliable. Use `experiments/results/efficiency_cpu.json` (controlled benchmark).
+* Language-modelling comparisons rest on 2 seeds per model and one dataset.
+
 ## Engineering
 
 * CUDA training is not bit-reproducible. CPU training is, on the same machine and build.

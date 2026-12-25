@@ -28,5 +28,7 @@
 ```bash
 python scripts/prepare_data.py
 scripts/run_queue.sh configs/rim0_baseline.json configs/rim0_rim.json ...   # see experiments/README.md
-python scripts/evaluate_all.py                                          # val + test reports, comparison tables
+python scripts/evaluate.py --run artifacts/runs/<run> --split val|test   # per run
+python scripts/compare_runs.py --split test --out experiments/results/rim0_comparison_test
+python scripts/benchmark_efficiency.py                                    # controlled efficiency benchmark
 ```

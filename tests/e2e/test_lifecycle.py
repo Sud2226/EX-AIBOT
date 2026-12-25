@@ -61,7 +61,15 @@ def test_full_lifecycle(prepared: dict[str, Path], tmp_path: Path) -> None:
     assert chat.returncode == 0, chat.stderr
     assert "EXPERIMENTAL" in chat.stdout and "NOVARQ:" in chat.stdout
 
-    cycle = _run("scripts/research_cycle.py", "--parent", "e2e-rim", "--registry", str(reg))
+    cycle = _run(
+        "scripts/research_cycle.py",
+        "--parent",
+        "e2e-rim",
+        "--registry",
+        str(reg),
+        "--results-dir",
+        str(tmp_path / "results"),
+    )
     assert cycle.returncode == 0, cycle.stderr
     out = json.loads(cycle.stdout[cycle.stdout.index("{") :])
     assert out["weaknesses"], "a 20-step model must show measurable weaknesses"

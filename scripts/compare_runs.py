@@ -58,7 +58,7 @@ def main() -> None:
                 "ppl": lm["perplexity"],
                 "acc": lm["next_token_accuracy"],
                 "ce_seg0": lm["loss_by_segment"]["0"],
-                "ce_seg1_3": sum(lm["loss_by_segment"][k] for k in ("1", "2", "3")) / 3,
+                "ce_seg1_3": sum(lm["loss_by_segment"].get(k, float("nan")) for k in ("1", "2", "3")) / 3,
                 "cross_em": syn["summary"]["cross_segment_exact_match"],
                 "cross_ci": syn["summary"]["cross_segment_ci95"],
                 "within_em": syn["summary"]["within_segment_exact_match"],

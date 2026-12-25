@@ -1,0 +1,7 @@
+{
+  "error": null,
+  "last_good_checkpoint": "/home/user/EX-AIBOT/artifacts/research_sandbox/runs/cyc20261225211402-retrieval-skill-not-learned-s1234/checkpoints/ckpt-00002000.pt",
+  "status": "completed",
+  "step": 2000,
+  "updated": 1798235472.980282
+}

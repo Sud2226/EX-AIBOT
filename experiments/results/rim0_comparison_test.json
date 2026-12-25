@@ -1,0 +1,533 @@
+{
+  "split": "test",
+  "rows": [
+    {
+      "run": "cyc20261225211402-retrieval-skill-not-learned-s1234",
+      "arch": "rim",
+      "params": 2028544,
+      "ce": 2.885615562029314,
+      "ppl": 17.914591744596816,
+      "acc": 0.41188521646184656,
+      "ce_seg0": 2.4883422121441967,
+      "ce_seg1_3": 3.1288410348635747,
+      "cross_em": 0.001875,
+      "cross_ci": [
+        0.0,
+        0.004375
+      ],
+      "within_em": 0.005,
+      "arith": 0.2562747688243065,
+      "order": 1.0,
+      "tok_s": 57433.34315551962,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.005,
+        "recall/multi/d3": 0.01,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.005
+      }
+    },
+    {
+      "run": "rim0-baseline-recall50-s1234",
+      "arch": "baseline",
+      "params": 2042624,
+      "ce": 2.937301210329276,
+      "ppl": 18.864865246145065,
+      "acc": 0.40321352530967247,
+      "ce_seg0": 2.4944166670249124,
+      "ce_seg1_3": 3.219451284816501,
+      "cross_em": 0.000625,
+      "cross_ci": [
+        0.0,
+        0.001875
+      ],
+      "within_em": 0.0,
+      "arith": 0.2523117569352708,
+      "order": 1.0,
+      "tok_s": 79765.57075319372,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.005,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.0
+      }
+    },
+    {
+      "run": "rim0-baseline-s1234",
+      "arch": "baseline",
+      "params": 2042624,
+      "ce": 2.9467305891041047,
+      "ppl": 19.0435905159692,
+      "acc": 0.40857802079711747,
+      "ce_seg0": 2.5005794645433843,
+      "ce_seg1_3": 3.2292457508176433,
+      "cross_em": 0.000625,
+      "cross_ci": [
+        0.0,
+        0.001875
+      ],
+      "within_em": 0.0,
+      "arith": 0.32232496697490093,
+      "order": 1.0,
+      "tok_s": 7481.066522881793,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.005,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.0
+      }
+    },
+    {
+      "run": "rim0-baseline-s2025",
+      "arch": "baseline",
+      "params": 2042624,
+      "ce": 2.949410451764616,
+      "ppl": 19.094693166574114,
+      "acc": 0.40924175858908307,
+      "ce_seg0": 2.5038235283168704,
+      "ce_seg1_3": 3.2264309084608924,
+      "cross_em": 0.00125,
+      "cross_ci": [
+        0.0,
+        0.003125
+      ],
+      "within_em": 0.0,
+      "arith": 0.30779392338177014,
+      "order": 1.0,
+      "tok_s": 7713.234529443511,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.0,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.005,
+        "recall/single/d1": 0.005,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.0
+      }
+    },
+    {
+      "run": "rim0-baseline_fullctx-s1234",
+      "arch": "baseline",
+      "params": 2067200,
+      "ce": 2.925205676107451,
+      "ppl": 18.638059059144005,
+      "acc": 0.4135603642225217,
+      "ce_seg0": 2.5707110893494955,
+      "ce_seg1_3": 3.147117862019432,
+      "cross_em": 0.0,
+      "cross_ci": [
+        0.0,
+        0.0
+      ],
+      "within_em": 0.005,
+      "arith": 0.2892998678996037,
+      "order": 1.0,
+      "tok_s": 76876.28866572503,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.0,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.005
+      }
+    },
+    {
+      "run": "rim0-memory-s1234",
+      "arch": "memory",
+      "params": 2028544,
+      "ce": 2.916575086953961,
+      "ppl": 18.4778937833178,
+      "acc": 0.4122530019050137,
+      "ce_seg0": 2.5066598811016427,
+      "ce_seg1_3": 3.1695104662171456,
+      "cross_em": 0.00125,
+      "cross_ci": [
+        0.0,
+        0.003125
+      ],
+      "within_em": 0.005,
+      "arith": 0.2430647291941876,
+      "order": 1.0,
+      "tok_s": 1692.2816330095575,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.005,
+        "recall/multi/d3": 0.005,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.005
+      }
+    },
+    {
+      "run": "rim0-memory-s2025",
+      "arch": "memory",
+      "params": 2028544,
+      "ce": 2.90253256441094,
+      "ppl": 18.22023089585473,
+      "acc": 0.41435340158435074,
+      "ce_seg0": 2.4961434527120514,
+      "ce_seg1_3": 3.1536184581949924,
+      "cross_em": 0.000625,
+      "cross_ci": [
+        0.0,
+        0.001875
+      ],
+      "within_em": 0.0,
+      "arith": 0.3725231175693527,
+      "order": 1.0,
+      "tok_s": 1687.3769960976942,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.0,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.005,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.0
+      }
+    },
+    {
+      "run": "rim0-rim-s1234",
+      "arch": "rim",
+      "params": 2028544,
+      "ce": 2.8896236522764625,
+      "ppl": 17.9865391345477,
+      "acc": 0.41575271026265054,
+      "ce_seg0": 2.4900219878038174,
+      "ce_seg1_3": 3.134844021615964,
+      "cross_em": 0.00125,
+      "cross_ci": [
+        0.0,
+        0.003125
+      ],
+      "within_em": 0.005,
+      "arith": 0.3011889035667107,
+      "order": 1.0,
+      "tok_s": 991.7871784976048,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.005,
+        "recall/multi/d3": 0.005,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.005
+      }
+    },
+    {
+      "run": "rim0-rim-s2025",
+      "arch": "rim",
+      "params": 2028544,
+      "ce": 2.8906167111343453,
+      "ppl": 18.004409698350145,
+      "acc": 0.4154969844466984,
+      "ce_seg0": 2.4905170153675615,
+      "ce_seg1_3": 3.1355492718652656,
+      "cross_em": 0.000625,
+      "cross_ci": [
+        0.0,
+        0.001875
+      ],
+      "within_em": 0.0,
+      "arith": 0.22457067371202113,
+      "order": 1.0,
+      "tok_s": 1692.596776359952,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.0,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.005,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.0
+      }
+    },
+    {
+      "run": "rim0-rim_act-s1234",
+      "arch": "rim",
+      "params": 2028929,
+      "ce": 2.885536026519162,
+      "ppl": 17.913166955064682,
+      "acc": 0.41550560441802264,
+      "ce_seg0": 2.4867878341997276,
+      "ce_seg1_3": 3.1313076960422777,
+      "cross_em": 0.000625,
+      "cross_ci": [
+        0.0,
+        0.001875
+      ],
+      "within_em": 0.005,
+      "arith": 0.2774108322324967,
+      "order": 1.0,
+      "tok_s": 51448.294399176855,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.0,
+        "recall/multi/d2": 0.0,
+        "recall/multi/d3": 0.005,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.0,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.005
+      }
+    },
+    {
+      "run": "rim0-rim_nogate-s1234",
+      "arch": "rim",
+      "params": 1995648,
+      "ce": 2.8735869083467183,
+      "ppl": 17.700394161563477,
+      "acc": 0.417692203810602,
+      "ce_seg0": 2.4779218559350924,
+      "ce_seg1_3": 3.117998218115698,
+      "cross_em": 0.003125,
+      "cross_ci": [
+        0.000625,
+        0.00625
+      ],
+      "within_em": 0.0,
+      "arith": 0.2655217965653897,
+      "order": 0.9984848484848485,
+      "tok_s": 62841.48000401605,
+      "stable": true,
+      "per_variant": {
+        "recall/multi/d1": 0.01,
+        "recall/multi/d2": 0.005,
+        "recall/multi/d3": 0.005,
+        "recall/overwrite/d1": 0.0,
+        "recall/overwrite/d2": 0.0,
+        "recall/single/d1": 0.005,
+        "recall/single/d2": 0.0,
+        "recall/single/d3": 0.0,
+        "recall/within/d0": 0.0
+      }
+    }
+  ],
+  "paired": [
+    {
+      "a": "rim0-baseline-s1234",
+      "b": "rim0-memory-s1234",
+      "cross_em_diff": {
+        "n": 1600,
+        "mean_diff": 0.000625,
+        "ci95_low": 0.0,
+        "ci95_high": 0.001875,
+        "p_le_zero": 0.3596
+      },
+      "mcnemar": {
+        "n01": 1,
+        "n10": 0,
+        "p_value": 1.0
+      },
+      "ce_diff_b_minus_a": -0.030155502150143842
+    },
+    {
+      "a": "rim0-baseline-s1234",
+      "b": "rim0-rim-s1234",
+      "cross_em_diff": {
+        "n": 1600,
+        "mean_diff": 0.000625,
+        "ci95_low": 0.0,
+        "ci95_high": 0.001875,
+        "p_le_zero": 0.3596
+      },
+      "mcnemar": {
+        "n01": 1,
+        "n10": 0,
+        "p_value": 1.0
+      },
+      "ce_diff_b_minus_a": -0.05710693682764223
+    },
+    {
+      "a": "rim0-memory-s1234",
+      "b": "rim0-rim-s1234",
+      "cross_em_diff": {
+        "n": 1600,
+        "mean_diff": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "p_le_zero": 1.0
+      },
+      "mcnemar": {
+        "n01": 0,
+        "n10": 0,
+        "p_value": 1.0
+      },
+      "ce_diff_b_minus_a": -0.026951434677498387
+    },
+    {
+      "a": "rim0-baseline-s2025",
+      "b": "rim0-memory-s2025",
+      "cross_em_diff": {
+        "n": 1600,
+        "mean_diff": -0.000625,
+        "ci95_low": -0.003125,
+        "ci95_high": 0.00125,
+        "p_le_zero": 0.8216
+      },
+      "mcnemar": {
+        "n01": 1,
+        "n10": 2,
+        "p_value": 1.0
+      },
+      "ce_diff_b_minus_a": -0.04687788735367571
+    },
+    {
+      "a": "rim0-baseline-s2025",
+      "b": "rim0-rim-s2025",
+      "cross_em_diff": {
+        "n": 1600,
+        "mean_diff": -0.000625,
+        "ci95_low": -0.003125,
+        "ci95_high": 0.00125,
+        "p_le_zero": 0.8212
+      },
+      "mcnemar": {
+        "n01": 1,
+        "n10": 2,
+        "p_value": 1.0
+      },
+      "ce_diff_b_minus_a": -0.05879374063027054
+    },
+    {
+      "a": "rim0-memory-s2025",
+      "b": "rim0-rim-s2025",
+      "cross_em_diff": {
+        "n": 1600,
+        "mean_diff": 0.0,
+        "ci95_low": -0.001875,
+        "ci95_high": 0.001875,
+        "p_le_zero": 0.6536
+      },
+      "mcnemar": {
+        "n01": 1,
+        "n10": 1,
+        "p_value": 1.0
+      },
+      "ce_diff_b_minus_a": -0.011915853276594834
+    }
+  ],
+  "seeds": {
+    "baseline": {
+      "runs": [
+        "rim0-baseline-s1234",
+        "rim0-baseline-s2025"
+      ],
+      "ce": {
+        "n_seeds": 2,
+        "mean": 2.94807052043436,
+        "std": 0.0018949490598960377,
+        "min": 2.9467305891041047,
+        "max": 2.949410451764616
+      },
+      "ce_seg1_3": {
+        "n_seeds": 2,
+        "mean": 3.227838329639268,
+        "std": 0.001990394118429678,
+        "min": 3.2264309084608924,
+        "max": 3.2292457508176433
+      },
+      "cross_em": {
+        "n_seeds": 2,
+        "mean": 0.0009375,
+        "std": 0.0004419417382415922,
+        "min": 0.000625,
+        "max": 0.00125
+      }
+    },
+    "memory": {
+      "runs": [
+        "rim0-memory-s1234",
+        "rim0-memory-s2025"
+      ],
+      "ce": {
+        "n_seeds": 2,
+        "mean": 2.9095538256824502,
+        "std": 0.009929562915134929,
+        "min": 2.90253256441094,
+        "max": 2.916575086953961
+      },
+      "ce_seg1_3": {
+        "n_seeds": 2,
+        "mean": 3.1615644622060692,
+        "std": 0.011237346639135528,
+        "min": 3.1536184581949924,
+        "max": 3.1695104662171456
+      },
+      "cross_em": {
+        "n_seeds": 2,
+        "mean": 0.0009375,
+        "std": 0.0004419417382415922,
+        "min": 0.000625,
+        "max": 0.00125
+      }
+    },
+    "rim": {
+      "runs": [
+        "rim0-rim-s1234",
+        "rim0-rim-s2025"
+      ],
+      "ce": {
+        "n_seeds": 2,
+        "mean": 2.890120181705404,
+        "std": 0.000702198652526304,
+        "min": 2.8896236522764625,
+        "max": 2.8906167111343453
+      },
+      "ce_seg1_3": {
+        "n_seeds": 2,
+        "mean": 3.1351966467406145,
+        "std": 0.0004986872337147218,
+        "min": 3.134844021615964,
+        "max": 3.1355492718652656
+      },
+      "cross_em": {
+        "n_seeds": 2,
+        "mean": 0.0009375,
+        "std": 0.0004419417382415922,
+        "min": 0.000625,
+        "max": 0.00125
+      }
+    }
+  }
+}

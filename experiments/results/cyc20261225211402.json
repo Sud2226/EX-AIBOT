@@ -1,0 +1,113 @@
+{
+  "acceptance_criteria": {
+    "max_val_loss_regression": 0.02,
+    "min_primary_improvement": 0.05,
+    "primary_metric": "validation cross-segment recall exact match (synthetic suite, val split)",
+    "require_paired_ci_low_above_zero": true,
+    "require_stability_checks": true,
+    "test_split_policy": "never used by the engine; reserved for founder-approved confirmatory evaluation",
+    "verification": "a repeat run with a different seed must also satisfy all criteria when resources permit"
+  },
+  "cycle_id": "cyc20261225211402",
+  "experiments": [
+    {
+      "change": {
+        "data.recall_fraction": 0.5
+      },
+      "decision": "reject",
+      "designed": true,
+      "evaluation": {
+        "checks": {
+          "ci_low_above_zero": false,
+          "no_lm_regression": true,
+          "primary_improvement": false,
+          "stability": true
+        },
+        "paired_cross_segment": {
+          "ci95_high": 0.0,
+          "ci95_low": -0.004375,
+          "mean_diff": -0.001875,
+          "n": 1600,
+          "p_le_zero": 1.0
+        },
+        "passes": false,
+        "val_lm_loss_diff": -0.004744823577195856
+      },
+      "execution": {
+        "config_path": "/home/user/EX-AIBOT/artifacts/research_sandbox/configs/cyc20261225211402-retrieval-skill-not-learned-s1234.json",
+        "duration_s": 2609.1090211868286,
+        "eval_returncode": 0,
+        "eval_stderr_tail": "",
+        "eval_stdout_tail": "{\"run\": \"cyc20261225211402-retrieval-skill-not-learned-s1234\", \"split\": \"val\", \"ppl\": 17.043950600402635, \"cross_segment_exact_match\": 0.0, \"cross_segment_ci95\": [0.0, 0.0], \"within_segment_exact_match\": 0.01, \"chance_exact_match\": 0.001}\n",
+        "train_returncode": 0,
+        "train_stderr_tail": "",
+        "train_stdout_tail": "[novarq] run=cyc20261225211402-retrieval-skill-not-learned-s1234 arch=rim params=2,028,544 device=cpu\n{\"status\": \"completed\", \"step\": 2000, \"train_loss\": 2.291841983795166, \"val_loss\": 2.489470659203707, \"error\": null}\n"
+      },
+      "hypothesis_id": "H-retrieval_skill_not_learned",
+      "run_name": "cyc20261225211402-retrieval-skill-not-learned-s1234"
+    }
+  ],
+  "hypotheses": [
+    {
+      "expected_result": "Raising the share of recall documents 0.25->0.5 (same token budget) gives the model enough supervision to learn in-context retrieval; cross-segment EM rises by >= 0.05",
+      "hypothesis_id": "H-retrieval_skill_not_learned",
+      "measurement": "val cross-segment and same-segment recall EM, paired bootstrap vs parent",
+      "potential_regression": "LM loss on stories may rise because fewer story tokens are seen",
+      "problem": "same-segment control recall EM 0.005 < 0.5 (cross-segment 0.002)",
+      "proposed_change": {
+        "data.recall_fraction": 0.5
+      },
+      "required_resources": "one run with the parent's step budget (2000 steps), CPU",
+      "weakness": "retrieval_skill_not_learned"
+    }
+  ],
+  "observations": {
+    "parent": {
+      "run": "rim0-rim-s1234",
+      "status": "completed",
+      "summary": {
+        "chance_exact_match": 0.001,
+        "cross_segment_ci95": [
+          0.0,
+          0.004375
+        ],
+        "cross_segment_exact_match": 0.001875,
+        "within_segment_exact_match": 0.005
+      },
+      "train_loss": 2.3363890647888184,
+      "val_loss": 2.43838820013969
+    }
+  },
+  "parent_run": "rim0-rim-s1234",
+  "recommendation": {
+    "action": "keep_parent",
+    "reason": "no candidate met the pre-registered criteria"
+  },
+  "started_utc": "2026-12-25T21:14:02Z",
+  "weaknesses": [
+    {
+      "category": "memory",
+      "code": "retrieval_skill_not_learned",
+      "evidence": "same-segment control recall EM 0.005 < 0.5 (cross-segment 0.002)",
+      "metric": "within_segment_exact_match",
+      "threshold": 0.5,
+      "value": 0.005
+    },
+    {
+      "category": "reasoning",
+      "code": "weak_arith",
+      "evidence": "reasoning/arith accuracy 0.473",
+      "metric": "reasoning/arith",
+      "threshold": 0.5,
+      "value": 0.4728395061728395
+    },
+    {
+      "category": "efficiency",
+      "code": "inference_inefficiency",
+      "evidence": "forward throughput only 0.32x baseline",
+      "metric": "throughput_vs_baseline",
+      "threshold": 0.6,
+      "value": 0.3214890439527464
+    }
+  ]
+}

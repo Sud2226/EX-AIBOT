@@ -64,12 +64,13 @@ def language_modeling(
     pad_id: int,
     max_samples: int = 2000,
     batch_size: int = 32,
+    report_segment_len: int | None = None,
 ) -> dict[str, Any]:
     ds = SequentialStoryDataset(tokens, offsets, n_tokens, pad_id)
     idx = list(range(min(len(ds), max_samples)))
     loader = DataLoader(torch.utils.data.Subset(ds, idx), batch_size=batch_size, collate_fn=collate)
     total, count, correct = 0.0, 0, 0
-    seg = model.cfg.segment_len
+    seg = report_segment_len or model.cfg.segment_len  # loss is reported per *layout* segment
     pos_loss: dict[int, float] = defaultdict(float)
     pos_count: dict[int, int] = defaultdict(int)
     for b in loader:
@@ -248,7 +249,7 @@ def full_evaluation(
         "eval_layout": {"segment_len": segment_len, "segments": segments, "n_tokens": n_tokens},
     }
     report["language_modeling"] = language_modeling(
-        lm.model, tokens, offsets, n_tokens, lm.tokenizer.pad_id, lm_samples
+        lm.model, tokens, offsets, n_tokens, lm.tokenizer.pad_id, lm_samples, report_segment_len=segment_len
     )
     suite = build_recall_suite(lm.tokenizer, prepared_dir, split, segment_len, segments, per_variant, seed)
     syn, items = synthetic_accuracy(lm.model, suite, n_tokens, lm.tokenizer.pad_id)

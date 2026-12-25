@@ -1,0 +1,7 @@
+{
+  "error": null,
+  "last_good_checkpoint": "artifacts/runs/rim0-baseline_fullctx-s1234/checkpoints/ckpt-00002000.pt",
+  "status": "completed",
+  "step": 2000,
+  "updated": 1798233122.684594
+}
