@@ -1,0 +1,17 @@
+# large or private artefacts: datasets, checkpoints, registries live outside git
+artifacts/
+*.pt
+*.npy
+*.sqlite
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.env
+.venv/
+build/
+dist/

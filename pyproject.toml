@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novarq"
+version = "0.1.0"
+description = "NOVARQ RIM-1: independently trained small language models with adaptive recurrent memory, plus a controlled research engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary - all rights reserved by the founder" }
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+    "tokenizers>=0.20,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5", "mypy>=1.10", "bandit>=1.7", "pip-audit>=2.7"]
+
+[project.scripts]
+novarq = "novarq.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src/novarq"]
+
+[[tool.mypy.overrides]]
+module = ["tokenizers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: longer-running tests (end-to-end training)",
+]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["novarq"]
+branch = true
+
+[tool.bandit]
+exclude_dirs = ["tests"]

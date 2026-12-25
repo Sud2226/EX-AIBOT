@@ -1,0 +1,42 @@
+{
+  "run_name": "rim0-baseline-s2025",
+  "model": {
+    "vocab_size": 8192,
+    "d_model": 128,
+    "n_heads": 4,
+    "d_ff": 512,
+    "segment_len": 64,
+    "dropout": 0.0,
+    "model_version": "0.1.0",
+    "architecture": "baseline",
+    "n_layers": 5,
+    "model_name": "novarq-rim0-baseline"
+  },
+  "data": {
+    "prepared_dir": "artifacts/data/tinystories_v1",
+    "segments_per_sample": 4,
+    "recall_fraction": 0.25,
+    "reasoning_fraction": 0.1
+  },
+  "train": {
+    "seed": 2025,
+    "max_steps": 2000,
+    "batch_size": 16,
+    "grad_accum_steps": 1,
+    "lr": 0.003,
+    "min_lr": 0.0003,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_every": 250,
+    "eval_batches": 16,
+    "log_every": 25,
+    "checkpoint_every": 250,
+    "keep_checkpoints": 2,
+    "device": "auto",
+    "num_threads": 2
+  },
+  "tokenizer_dir": "artifacts/tokenizer/novarq-tokenizer-1",
+  "output_root": "artifacts/runs",
+  "notes": "RIM-0 matched comparison: baseline (repeat seed)"
+}

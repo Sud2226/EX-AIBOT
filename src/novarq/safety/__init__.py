@@ -1,0 +1,1 @@
+"""NOVARQ safety subsystem."""

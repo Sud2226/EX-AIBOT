@@ -1,0 +1,47 @@
+# Verified against the arXiv API (export.arxiv.org) on 2026-12-25. Columns: arxiv_id, year, title, first_author
+1406.1078	2014	Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation	Kyunghyun Cho et al.
+1410.3916	2014	Memory Networks	Jason Weston et al.
+1410.5401	2014	Neural Turing Machines	Alex Graves et al.
+1503.08895	2015	End-To-End Memory Networks	Sainbayar Sukhbaatar et al.
+1508.07909	2015	Neural Machine Translation of Rare Words with Subword Units	Rico Sennrich et al.
+1603.08983	2016	Adaptive Computation Time for Recurrent Neural Networks	Alex Graves
+1605.06065	2016	One-shot Learning with Memory-Augmented Neural Networks	Adam Santoro et al.
+1606.04474	2016	Learning to learn by gradient descent by gradient descent	Marcin Andrychowicz et al.
+1607.06450	2016	Layer Normalization	Jimmy Lei Ba et al.
+1608.05859	2016	Using the Output Embedding to Improve Language Models	Ofir Press et al.
+1609.07843	2016	Pointer Sentinel Mixture Models	Stephen Merity et al.
+1611.01578	2016	Neural Architecture Search with Reinforcement Learning	Barret Zoph et al.
+1612.00796	2016	Overcoming catastrophic forgetting in neural networks	James Kirkpatrick et al.
+1701.06538	2017	Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer	Noam Shazeer et al.
+1703.03400	2017	Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks	Chelsea Finn et al.
+1706.03762	2017	Attention Is All You Need	Ashish Vaswani et al.
+1711.05101	2017	Decoupled Weight Decay Regularization	Ilya Loshchilov et al.
+1804.10959	2018	Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates	Taku Kudo
+1806.09055	2018	DARTS: Differentiable Architecture Search	Hanxiao Liu et al.
+1807.03819	2018	Universal Transformers	Mostafa Dehghani et al.
+1901.02860	2019	Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context	Zihang Dai et al.
+1911.05507	2019	Compressive Transformers for Long-Range Sequence Modelling	Jack W. Rae et al.
+2001.08361	2020	Scaling Laws for Neural Language Models	Jared Kaplan et al.
+2002.04745	2020	On Layer Normalization in the Transformer Architecture	Ruibin Xiong et al.
+2005.11401	2020	Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks	Patrick Lewis et al.
+2006.15055	2020	Object-Centric Learning with Slot Attention	Francesco Locatello et al.
+2006.16236	2020	Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention	Angelos Katharopoulos et al.
+2008.02217	2020	Hopfield Networks is All You Need	Hubert Ramsauer et al.
+2101.03961	2021	Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity	William Fedus et al.
+2102.11174	2021	Linear Transformers Are Secretly Fast Weight Programmers	Imanol Schlag et al.
+2107.05407	2021	PonderNet: Learning to Ponder	Andrea Banino et al.
+2111.00396	2021	Efficiently Modeling Long Sequences with Structured State Spaces	Albert Gu et al.
+2112.04426	2021	Improving language models by retrieving from trillions of tokens	Sebastian Borgeaud et al.
+2203.08913	2022	Memorizing Transformers	Yuhuai Wu et al.
+2203.15556	2022	Training Compute-Optimal Large Language Models	Jordan Hoffmann et al.
+2204.14198	2022	Flamingo: a Visual Language Model for Few-Shot Learning	Jean-Baptiste Alayrac et al.
+2205.05198	2022	Reducing Activation Recomputation in Large Transformer Models	Vijay Korthikanti et al.
+2207.06881	2022	Recurrent Memory Transformer	Aydar Bulatov et al.
+2209.11895	2022	In-context Learning and Induction Heads	Catherine Olsson et al.
+2305.07759	2023	TinyStories: How Small Can Language Models Be and Still Speak Coherent English?	Ronen Eldan et al.
+2305.14788	2023	Adapting Language Models to Compress Contexts	Alexis Chevalier et al.
+2312.00752	2023	Mamba: Linear-Time Sequence Modeling with Selective State Spaces	Albert Gu et al.
+2404.07143	2024	Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention	Tsendsuren Munkhdalai et al.
+2406.10149	2024	BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack	Yuri Kuratov et al.
+2501.00663	2024	Titans: Learning to Memorize at Test Time	Ali Behrouz et al.
+2502.05171	2025	Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach	Jonas Geiping et al.
