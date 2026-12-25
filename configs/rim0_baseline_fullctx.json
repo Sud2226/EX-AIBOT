@@ -14,9 +14,10 @@
   },
   "data": {
     "prepared_dir": "artifacts/data/tinystories_v1",
-    "segments_per_sample": 1,
+    "segments_per_sample": 4,
     "recall_fraction": 0.25,
-    "reasoning_fraction": 0.1
+    "reasoning_fraction": 0.1,
+    "layout_segment_len": 64
   },
   "train": {
     "seed": 1234,

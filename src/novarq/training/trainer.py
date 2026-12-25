@@ -105,10 +105,10 @@ class Trainer:
             raise DataError("prepared data was tokenized with a different tokenizer")
         self.manifest_sha = sha256_file(Path(cfg.data.prepared_dir) / "manifest.json")
 
-        self.n_tokens = cfg.model.segment_len * cfg.data.segments_per_sample
+        self.n_tokens = cfg.sample_tokens
         train_tok, train_off = load_split(cfg.data.prepared_dir, "train")
         val_tok, val_off = load_split(cfg.data.prepared_dir, "val")
-        L, S = cfg.model.segment_len, cfg.data.segments_per_sample
+        L, S = cfg.layout_segment_len, cfg.data.segments_per_sample
         need_builder = cfg.data.recall_fraction > 0 or cfg.data.reasoning_fraction > 0
         train_builder = (
             SyntheticTaskBuilder(self.tokenizer, np.asarray(train_tok), L, S, "train") if need_builder else None
