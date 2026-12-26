@@ -109,7 +109,7 @@ cfg = dataclasses.replace(
 cfg = fit_config_to_hardware(cfg, info)   # device, mixed precision and micro-batch for this GPU/CPU
 cfg.validate()
 print(json.dumps(cfg.to_dict()["train"], indent=2))
-trainer = Trainer(cfg, registry_path=ART / "registry" / "experiments.sqlite")
+trainer = Trainer(cfg, registry_path=ART / "registry" / "experiments.sqlite", progress=True)
 print("parameters:", f"{trainer.param_count:,}")
 result = trainer.train(resume=True)   # resumes automatically from the last valid checkpoint
 print(result)
@@ -156,9 +156,10 @@ for name in RUNS:
     run_dir = ART / "runs" / cfg.run_name
     run_dirs.append(run_dir)
     status = json.load(open(run_dir / "status.json")) if (run_dir / "status.json").exists() else {}
+    print(f"=== {cfg.run_name} ({len(run_dirs)}/{len(RUNS)}): {status.get('status', 'new')}", flush=True)
     if status.get("status") != "completed":
         t0 = time.time()
-        result = Trainer(cfg, registry_path=registry).train(resume=True)
+        result = Trainer(cfg, registry_path=registry, progress=True).train(resume=True)
         print(f"{cfg.run_name}: {result.status} at step {result.final_step}, val_loss={result.val_loss:.4f}, "
               f"{(time.time() - t0) / 60:.1f} min")
         if result.status != "completed":
@@ -187,6 +188,14 @@ shutil.copytree(res, bundle / "results")
 zip_path = shutil.make_archive("/kaggle/working/gpu1_results", "zip", bundle)
 print("download from the Output tab:", zip_path)
 print(open(res / "gpu1_comparison_test.md").read())
+"""
+
+D2_RUN = """
+# Diagnostic D-2 (research/hypotheses/d2_memory_capacity.md): recall-only training for baseline, memory and RIM.
+# About 15-20 minutes on a T4. Progress is printed every 500 steps.
+import subprocess, sys
+subprocess.run([sys.executable, "-u", "scripts/diagnostics/memory_fact_capacity.py", "--data", str(data_dir),
+                "--tokenizer", str(tok_dir), "--out", str(ART / "d2")], check=True)
 """
 
 RESUME = """
@@ -247,6 +256,18 @@ def main() -> None:
             code(PREPARE),
             code(GPU1_TRAIN),
             code(GPU1_REPORT),
+        ],
+        "kaggle/novarq_d2_kaggle.ipynb": [
+            md(
+                "# NOVARQ diagnostic D-2 - can the memory store an exact fact?\n\n"
+                + intro
+                + "\n\nSettings: Accelerator = GPU T4, Internet = on. Click **Run All**."
+            ),
+            code(SETUP),
+            code(HARDWARE),
+            code("SMOKE = False"),
+            code(PREPARE),
+            code(D2_RUN),
         ],
         "colab/novarq_train_colab.ipynb": [
             md("# NOVARQ RIM-1 - Colab training\n\n" + intro + "\n\nRuntime > Change runtime type > T4 GPU."),

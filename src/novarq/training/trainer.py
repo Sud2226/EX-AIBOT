@@ -81,8 +81,10 @@ class Trainer:
         cfg: ExperimentConfig,
         registry_path: str | Path = "artifacts/registry/experiments.sqlite",
         origin: str = "manual",
+        progress: bool = False,
     ) -> None:
         cfg.validate()
+        self.progress = progress
         self.cfg = cfg
         self.run_dir = Path(cfg.output_root) / cfg.run_name
         self.run_dir.mkdir(parents=True, exist_ok=True)
@@ -166,6 +168,26 @@ class Trainer:
         record = {"ts": time.time(), **record}
         with self.metrics_path.open("a") as f:
             f.write(json.dumps(record, sort_keys=True) + "\n")
+        if self.progress:
+            self._print_progress(record)
+
+    def _print_progress(self, record: dict[str, Any]) -> None:
+        """One human-readable line per eval (and every 10th train log) for notebooks."""
+        t, ev = self.cfg.train, record.get("event")
+        step = int(record.get("step", self.step))
+        if ev == "train" and step % (10 * t.log_every) != 0 and step != 1:
+            return
+        if ev not in ("train", "eval", "end", "early_stop"):
+            return
+        eta = ""
+        if self.wall_time > 0 and 0 < step < t.max_steps:
+            eta = f" | ETA {(t.max_steps - step) * self.wall_time / step / 60:.0f} min"
+        detail = ""
+        if ev == "train":
+            detail = f" | loss {record['lm_loss']:.3f} | {record['tokens_per_s']:,.0f} tok/s"
+        elif ev == "eval":
+            detail = f" | val_loss {record['val_loss']:.3f}"
+        print(f"[{self.cfg.run_name}] {ev} step {step}/{t.max_steps}{detail}{eta}", flush=True)
 
     def _write_status(self, status: str, error: str | None = None, extra: dict[str, Any] | None = None) -> None:
         data = {"status": status, "step": self.step, "error": error, "updated": time.time(), **(extra or {})}

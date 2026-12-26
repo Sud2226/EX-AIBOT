@@ -1,5 +1,9 @@
 # NOVARQ RIM-1: final report for iteration 1 (RIM-0 scale)
 
+> **Update 2026-12-26:** GPU iteration 1 (12× budget on a Kaggle T4) is reported in
+> [`gpu1_results.md`](gpu1_results.md). Recall was learned within a segment but stayed at chance
+> across segments (G1 not supported). The LM gain of memory grew to −0.13 nats (G2 supported).
+
 Date: 2026-12-25. Code: branch `claude/project-thread-kdiz38`. All numbers below come from the
 committed result files: `experiments/results/rim0_comparison_{val,test}.md|json`,
 `experiments/results/cyc20261225211402.json`, `experiments/results/efficiency_cpu.json`,
