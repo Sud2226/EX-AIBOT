@@ -1,0 +1,44 @@
+{
+  "rim0_baseline": {
+    "params": 2042624,
+    "threads": 4,
+    "forward_tokens_per_s": 72710.93574708533,
+    "train_step_s_16x256": 0.2325456499998836,
+    "train_tokens_per_s": 17613.745946234856
+  },
+  "rim0_memory": {
+    "params": 2028544,
+    "threads": 4,
+    "forward_tokens_per_s": 66801.86738343471,
+    "train_step_s_16x256": 0.24047457219967328,
+    "train_tokens_per_s": 17032.985910040283
+  },
+  "rim0_rim": {
+    "params": 2028544,
+    "threads": 4,
+    "forward_tokens_per_s": 58459.09698615775,
+    "train_step_s_16x256": 0.2685864622002555,
+    "train_tokens_per_s": 15250.21017978956
+  },
+  "rim0_rim_act": {
+    "params": 2028929,
+    "threads": 4,
+    "forward_tokens_per_s": 53546.35061666292,
+    "train_step_s_16x256": 0.28909598819991517,
+    "train_tokens_per_s": 14168.304532706075
+  },
+  "rim0_rim_nogate": {
+    "params": 1995648,
+    "threads": 4,
+    "forward_tokens_per_s": 62959.73363499247,
+    "train_step_s_16x256": 0.2436396056000376,
+    "train_tokens_per_s": 16811.716592268887
+  },
+  "rim0_baseline_fullctx": {
+    "params": 2067200,
+    "threads": 4,
+    "forward_tokens_per_s": 72215.45568651287,
+    "train_step_s_16x256": 0.21859463319997302,
+    "train_tokens_per_s": 18737.879974632906
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "acceptance_criteria": {
+    "max_val_loss_regression": 0.02,
+    "min_primary_improvement": 0.05,
+    "primary_metric": "validation cross-segment recall exact match (synthetic suite, val split)",
+    "require_paired_ci_low_above_zero": true,
+    "require_stability_checks": true,
+    "test_split_policy": "never used by the engine; reserved for founder-approved confirmatory evaluation",
+    "verification": "a repeat run with a different seed must also satisfy all criteria when resources permit"
+  },
+  "cycle_id": "cyc20261225205349",
+  "experiments": [
+    {
+      "change": {
+        "model.memory.num_slots": 32
+      },
+      "decision": "planned_not_executed",
+      "designed": true,
+      "hypothesis_id": "H-poor_memory_retrieval",
+      "run_name": "cyc20261225205349-poor-memory-retrieval-s1234"
+    }
+  ],
+  "hypotheses": [
+    {
+      "expected_result": "Doubling memory capacity K=16->32 raises cross-segment recall EM by >= 0.05",
+      "hypothesis_id": "H-poor_memory_retrieval",
+      "measurement": "val cross-segment recall EM, paired bootstrap vs parent (same items)",
+      "potential_regression": "val LM loss may rise slightly; slower memory read/write",
+      "problem": "cross-segment recall EM 0.003 < 0.5",
+      "proposed_change": {
+        "model.memory.num_slots": 32
+      },
+      "required_resources": "one run with the parent's step budget (2000 steps), CPU",
+      "weakness": "poor_memory_retrieval"
+    }
+  ],
+  "observations": {
+    "parent": {
+      "run": "rim0-memory-s1234",
+      "status": "completed",
+      "summary": {
+        "chance_exact_match": 0.001,
+        "cross_segment_ci95": [
+          0.000625,
+          0.005
+        ],
+        "cross_segment_exact_match": 0.0025,
+        "within_segment_exact_match": 0.0
+      },
+      "train_loss": 2.341264009475708,
+      "val_loss": 2.4595834065325466
+    }
+  },
+  "parent_run": "rim0-memory-s1234",
+  "recommendation": {
+    "action": "keep_parent",
+    "reason": "no candidate met the pre-registered criteria"
+  },
+  "started_utc": "2026-12-25T20:53:49Z",
+  "weaknesses": [
+    {
+      "category": "memory",
+      "code": "poor_memory_retrieval",
+      "evidence": "cross-segment recall EM 0.003 < 0.5",
+      "metric": "cross_segment_exact_match",
+      "threshold": 0.5,
+      "value": 0.0025
+    },
+    {
+      "category": "efficiency",
+      "code": "inference_inefficiency",
+      "evidence": "forward throughput only 0.22x baseline",
+      "metric": "throughput_vs_baseline",
+      "threshold": 0.6,
+      "value": 0.21718394518316153
+    }
+  ]
+}

@@ -23,8 +23,17 @@ def main() -> None:
     ap.add_argument("--verify-seed", type=int)
     ap.add_argument("--max-hypotheses", type=int, default=1)
     ap.add_argument("--registry", default="artifacts/registry/experiments.sqlite")
+    ap.add_argument("--results-dir", default="experiments/results")
     args = ap.parse_args()
-    rec = run_cycle(args.parent, args.registry, args.baseline, args.execute, args.verify_seed, args.max_hypotheses)
+    rec = run_cycle(
+        args.parent,
+        args.registry,
+        args.baseline,
+        args.execute,
+        args.verify_seed,
+        args.max_hypotheses,
+        results_dir=args.results_dir,
+    )
     print(
         json.dumps(
             {

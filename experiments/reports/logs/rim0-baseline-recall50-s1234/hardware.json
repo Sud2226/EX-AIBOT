@@ -1,0 +1,14 @@
+{
+  "device": "cpu",
+  "gpu_name": null,
+  "gpu_memory_gb": null,
+  "gpu_count": 0,
+  "cuda_version": null,
+  "bf16_supported": false,
+  "cpu_count": 4,
+  "system_ram_gb": 15.71,
+  "disk_free_gb": 58.31,
+  "torch_version": "2.16.0+cpu",
+  "python_version": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+}

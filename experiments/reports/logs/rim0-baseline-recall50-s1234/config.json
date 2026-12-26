@@ -1,0 +1,70 @@
+{
+  "data": {
+    "layout_segment_len": 0,
+    "prepared_dir": "artifacts/data/tinystories_v1",
+    "reasoning_fraction": 0.1,
+    "recall_fraction": 0.5,
+    "segments_per_sample": 4
+  },
+  "model": {
+    "adaptive_compute": {
+      "enabled": false,
+      "halt_bias_init": 1.0,
+      "halt_threshold": 0.99,
+      "max_iters": 4,
+      "min_iters": 1,
+      "ponder_cost": 0.01
+    },
+    "architecture": "baseline",
+    "d_ff": 512,
+    "d_model": 128,
+    "dropout": 0.0,
+    "memory": {
+      "num_heads": 1,
+      "num_slots": 16,
+      "read_layer": -1,
+      "use_fusion_gate": true,
+      "write_gate_bias": -1.0,
+      "write_sparsity_weight": 0.0
+    },
+    "model_name": "novarq-rim0-baseline",
+    "model_version": "0.1.0",
+    "n_heads": 4,
+    "n_layers": 5,
+    "segment_len": 64,
+    "tie_embeddings": true,
+    "vocab_size": 8192
+  },
+  "notes": "Control for research-engine hypothesis H-retrieval_skill_not_learned: baseline with recall_fraction 0.5 (exploratory, added after seeing seed-1234 results)",
+  "output_root": "artifacts/runs",
+  "parent_run": null,
+  "run_name": "rim0-baseline-recall50-s1234",
+  "schema_version": 1,
+  "tokenizer_dir": "artifacts/tokenizer/novarq-tokenizer-1",
+  "train": {
+    "batch_size": 16,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "checkpoint_every": 250,
+    "device": "auto",
+    "early_stopping_patience": 0,
+    "eval_batches": 16,
+    "eval_every": 250,
+    "explode_grad_norm": 10000.0,
+    "grad_accum_steps": 1,
+    "grad_clip": 1.0,
+    "keep_checkpoints": 2,
+    "log_every": 25,
+    "lr": 0.003,
+    "max_steps": 2000,
+    "max_wall_seconds": 0.0,
+    "min_lr": 0.0003,
+    "mixed_precision": false,
+    "num_threads": 2,
+    "seed": 1234,
+    "warmup_steps": 100,
+    "weight_decay": 0.1
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "checkpoint": "artifacts/runs/rim0-baseline_fullctx-s1234/checkpoints/ckpt-00002000.pt",
+  "efficiency": {
+    "approx_forward_flops_per_token": 4134400,
+    "forward_tokens_per_s": 76876.28866572503,
+    "parameters": 2067200,
+    "peak_rss_mb": 1080.86328125,
+    "segment_latency_ms": 4.198267333170709
+  },
+  "eval_layout": {
+    "n_tokens": 256,
+    "segment_len": 64,
+    "segments": 4
+  },
+  "language_modeling": {
+    "cross_entropy": 2.925205676107451,
+    "loss_by_segment": {
+      "0": 2.5707110893494955,
+      "1": 3.0931734871513465,
+      "2": 3.153794499002516,
+      "3": 3.194385599904434
+    },
+    "next_token_accuracy": 0.4135603642225217,
+    "perplexity": 18.638059059144005,
+    "samples": 2000,
+    "tokens": 348029
+  },
+  "memory_and_reasoning": {
+    "reasoning/arith": {
+      "ci95": [
+        0.2575957727873184,
+        0.32232496697490093
+      ],
+      "n": 757,
+      "token_accuracy": 0.2892998678996037
+    },
+    "reasoning/order": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 660,
+      "token_accuracy": 1.0
+    },
+    "recall/multi/d1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.085,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/multi/d2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.10333333333333333,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/multi/d3": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.11666666666666667,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/overwrite/d1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.09,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/overwrite/d2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.10333333333333333,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/single/d1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.11833333333333333,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/single/d2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.10166666666666667,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/single/d3": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.09666666666666666,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/within/d0": {
+      "ci95": [
+        0.0,
+        0.015
+      ],
+      "digit_accuracy": 0.11833333333333333,
+      "exact_match": 0.005,
+      "n": 200
+    },
+    "summary": {
+      "chance_exact_match": 0.001,
+      "cross_segment_ci95": [
+        0.0,
+        0.0
+      ],
+      "cross_segment_exact_match": 0.0,
+      "within_segment_exact_match": 0.005
+    }
+  },
+  "model_config": {
+    "adaptive_compute": {
+      "enabled": false,
+      "halt_bias_init": 1.0,
+      "halt_threshold": 0.99,
+      "max_iters": 4,
+      "min_iters": 1,
+      "ponder_cost": 0.01
+    },
+    "architecture": "baseline",
+    "d_ff": 512,
+    "d_model": 128,
+    "dropout": 0.0,
+    "memory": {
+      "num_heads": 1,
+      "num_slots": 16,
+      "read_layer": -1,
+      "use_fusion_gate": true,
+      "write_gate_bias": -1.0,
+      "write_sparsity_weight": 0.0
+    },
+    "model_name": "novarq-rim0-baseline-fullctx",
+    "model_version": "0.1.0",
+    "n_heads": 4,
+    "n_layers": 5,
+    "segment_len": 256,
+    "tie_embeddings": true,
+    "vocab_size": 8192
+  },
+  "parameters": 2067200,
+  "run_name": "rim0-baseline_fullctx-s1234",
+  "split": "test",
+  "stability": {
+    "causality_max_abs_diff": 0.0,
+    "causality_ok": true
+  },
+  "step": 2000
+}

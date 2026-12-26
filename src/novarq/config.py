@@ -110,12 +110,18 @@ class ModelConfig:
 class DataConfig:
     prepared_dir: str = "artifacts/data/tinystories_v1"
     segments_per_sample: int = 4
+    layout_segment_len: int = 0
+    """Segment length used to lay out synthetic tasks and sample length. ``0`` = model.segment_len.
+    Lets a full-context reference model (segment_len=256) train on exactly the same samples as
+    64-token-window models (layout 64 x 4)."""
     recall_fraction: float = 0.25
     reasoning_fraction: float = 0.10
 
     def validate(self) -> None:
         if self.segments_per_sample < 1:
             raise ConfigError("segments_per_sample must be >= 1")
+        if self.layout_segment_len < 0:
+            raise ConfigError("layout_segment_len must be >= 0")
         for name in ("recall_fraction", "reasoning_fraction"):
             v = getattr(self, name)
             if not 0.0 <= v < 1.0:
@@ -189,6 +195,16 @@ class ExperimentConfig:
         self.model.validate()
         self.data.validate()
         self.train.validate()
+        if self.sample_tokens % self.model.segment_len and self.sample_tokens > self.model.segment_len:
+            raise ConfigError("sample length must be a multiple of model.segment_len")
+
+    @property
+    def layout_segment_len(self) -> int:
+        return self.data.layout_segment_len or self.model.segment_len
+
+    @property
+    def sample_tokens(self) -> int:
+        return self.layout_segment_len * self.data.segments_per_sample
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

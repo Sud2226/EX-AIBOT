@@ -56,3 +56,6 @@ branch = true
 
 [tool.bandit]
 exclude_dirs = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_notebooks.py" = ["E501"]

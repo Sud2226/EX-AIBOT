@@ -14,6 +14,7 @@ import json
 import sys
 
 from novarq.config import load_experiment_config
+from novarq.safety.policy import is_agent_process
 from novarq.training.trainer import Trainer
 
 
@@ -40,7 +41,8 @@ def main() -> int:
     if top:
         cfg = dataclasses.replace(cfg, **top)
     cfg.validate()
-    trainer = Trainer(cfg, registry_path=args.registry)
+    origin = "research_engine" if is_agent_process() else "manual"
+    trainer = Trainer(cfg, registry_path=args.registry, origin=origin)
     print(
         f"[novarq] run={cfg.run_name} arch={cfg.model.architecture} "
         f"params={trainer.param_count:,} device={trainer.device}"

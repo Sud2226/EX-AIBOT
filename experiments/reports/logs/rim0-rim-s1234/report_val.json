@@ -1,0 +1,188 @@
+{
+  "checkpoint": "artifacts/runs/rim0-rim-s1234/checkpoints/ckpt-00002000.pt",
+  "efficiency": {
+    "approx_forward_flops_per_token": 4057088,
+    "forward_tokens_per_s": 2436.823585575273,
+    "parameters": 2028544,
+    "peak_rss_mb": 1067.6796875,
+    "segment_latency_ms": 373.950261333448
+  },
+  "eval_layout": {
+    "n_tokens": 256,
+    "segment_len": 64,
+    "segments": 4
+  },
+  "language_modeling": {
+    "cross_entropy": 2.8405401608536227,
+    "loss_by_segment": {
+      "0": 2.4830555650897477,
+      "1": 3.027281186653339,
+      "2": 3.068823443980816,
+      "3": 2.9564694623444687
+    },
+    "next_token_accuracy": 0.4207406908512304,
+    "perplexity": 17.125013301084007,
+    "samples": 2000,
+    "tokens": 356343
+  },
+  "memory_and_reasoning": {
+    "reasoning/arith": {
+      "ci95": [
+        0.4382716049382716,
+        0.5074074074074074
+      ],
+      "n": 810,
+      "token_accuracy": 0.4728395061728395
+    },
+    "reasoning/order": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 660,
+      "token_accuracy": 1.0
+    },
+    "recall/multi/d1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.08333333333333333,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/multi/d2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.08666666666666667,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/multi/d3": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.115,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/overwrite/d1": {
+      "ci95": [
+        0.0,
+        0.025
+      ],
+      "digit_accuracy": 0.11166666666666666,
+      "exact_match": 0.01,
+      "n": 200
+    },
+    "recall/overwrite/d2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.10333333333333333,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/single/d1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.105,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/single/d2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "digit_accuracy": 0.10666666666666667,
+      "exact_match": 0.0,
+      "n": 200
+    },
+    "recall/single/d3": {
+      "ci95": [
+        0.0,
+        0.015
+      ],
+      "digit_accuracy": 0.09666666666666666,
+      "exact_match": 0.005,
+      "n": 200
+    },
+    "recall/within/d0": {
+      "ci95": [
+        0.0,
+        0.015
+      ],
+      "digit_accuracy": 0.1,
+      "exact_match": 0.005,
+      "n": 200
+    },
+    "summary": {
+      "chance_exact_match": 0.001,
+      "cross_segment_ci95": [
+        0.0,
+        0.004375
+      ],
+      "cross_segment_exact_match": 0.001875,
+      "within_segment_exact_match": 0.005
+    }
+  },
+  "memory_config": {
+    "num_heads": 1,
+    "num_slots": 16,
+    "read_layer": 1,
+    "use_fusion_gate": true,
+    "write_gate_bias": -1.0,
+    "write_sparsity_weight": 0.0
+  },
+  "model_config": {
+    "adaptive_compute": {
+      "enabled": false,
+      "halt_bias_init": 1.0,
+      "halt_threshold": 0.99,
+      "max_iters": 4,
+      "min_iters": 1,
+      "ponder_cost": 0.01
+    },
+    "architecture": "rim",
+    "d_ff": 512,
+    "d_model": 128,
+    "dropout": 0.0,
+    "memory": {
+      "num_heads": 1,
+      "num_slots": 16,
+      "read_layer": 1,
+      "use_fusion_gate": true,
+      "write_gate_bias": -1.0,
+      "write_sparsity_weight": 0.0
+    },
+    "model_name": "novarq-rim0",
+    "model_version": "0.1.0",
+    "n_heads": 4,
+    "n_layers": 4,
+    "segment_len": 64,
+    "tie_embeddings": true,
+    "vocab_size": 8192
+  },
+  "parameters": 2028544,
+  "run_name": "rim0-rim-s1234",
+  "split": "val",
+  "stability": {
+    "batch_isolation_max_abs_diff": 0.0,
+    "batch_isolation_ok": true,
+    "causality_max_abs_diff": 0.0,
+    "causality_ok": true,
+    "memory_abs_max": 0.9745371341705322,
+    "memory_bounded": true,
+    "memory_state_floats": 2048,
+    "streaming_consistent": true,
+    "streaming_max_abs_diff": 0.0
+  },
+  "step": 2000
+}

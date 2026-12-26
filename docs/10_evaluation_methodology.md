@@ -78,4 +78,16 @@ Recommendation never equals promotion. Promotion requires the founder to run
 
 ## 10.6 Amendments
 
-None at the time of pre-registration.
+None at the time of pre-registration. Post-registration changes, each made after seeing
+seed-1234 results and therefore **exploratory**:
+
+1. Added `rim0_baseline_recall50` as a control for the research engine's hypothesis.
+2. Added the same-segment-control diagnostic rule to the research engine, and the recall
+   learnability diagnostic (`scripts/diagnostics/`).
+3. `rim0_rim_k4` was not run because of the time budget.
+4. Per-run efficiency numbers were found to be contaminated by concurrent jobs and are replaced
+   by a controlled sequential benchmark (`scripts/benchmark_efficiency.py`).
+5. Language-modelling loss by segment is reported per 64-token layout segment for all models,
+   including the 256-token-window reference (bug fix; the reference was re-evaluated).
+
+The primary metrics, test-set usage and promotion criteria were **not** changed.
