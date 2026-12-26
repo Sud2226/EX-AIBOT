@@ -39,10 +39,15 @@ except Exception:
     except Exception:
         token = os.environ.get("GITHUB_TOKEN")
 url = "{REPO}" if not token else "{REPO}".replace("https://", f"https://x-access-token:{{token}}@")
-if os.path.basename(os.getcwd()) != "EX-AIBOT":  # safe to re-run this cell
-    if not os.path.isdir("EX-AIBOT"):
-        subprocess.run(["git", "clone", "--depth", "1", "--branch", BRANCH, url, "EX-AIBOT"], check=True)
-    os.chdir("EX-AIBOT")
+while os.path.basename(os.getcwd()) == "EX-AIBOT":  # safe to re-run this cell
+    os.chdir("..")
+if not os.path.isdir("EX-AIBOT"):
+    subprocess.run(["git", "clone", "--depth", "1", "--branch", BRANCH, url, "EX-AIBOT"], check=True)
+os.chdir("EX-AIBOT")
+# Always use the latest code on BRANCH, even if an older copy was cloned earlier in this session.
+subprocess.run(["git", "fetch", "--depth", "1", "origin", BRANCH], check=True)
+subprocess.run(["git", "reset", "--hard", "FETCH_HEAD"], check=True)
+print(subprocess.run(["git", "log", "--oneline", "-1"], capture_output=True, text=True).stdout)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", "."], check=True)
 # A running kernel does not pick up a fresh editable install, so make the package importable now.
 src = os.path.abspath("src")
