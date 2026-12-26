@@ -44,7 +44,9 @@ def main() -> None:
     dirs = (
         [Path(r) for r in args.runs]
         if args.runs
-        else sorted([*Path("artifacts/runs").glob(f"{args.prefix}-*"), *Path("artifacts/research_sandbox/runs").glob("*")])
+        else sorted(
+            [*Path("artifacts/runs").glob(f"{args.prefix}-*"), *Path("artifacts/research_sandbox/runs").glob("*")]
+        )
     )
     data = {d.name: x for d in dirs if (x := load(d, args.split)) is not None}
     rows = []
