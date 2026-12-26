@@ -190,6 +190,14 @@ print("download from the Output tab:", zip_path)
 print(open(res / "gpu1_comparison_test.md").read())
 """
 
+D2_RUN = """
+# Diagnostic D-2 (research/hypotheses/d2_memory_capacity.md): recall-only training for baseline, memory and RIM.
+# About 15-20 minutes on a T4. Progress is printed every 500 steps.
+import subprocess, sys
+subprocess.run([sys.executable, "-u", "scripts/diagnostics/memory_fact_capacity.py", "--data", str(data_dir),
+                "--tokenizer", str(tok_dir), "--out", str(ART / "d2")], check=True)
+"""
+
 RESUME = """
 # Resume after the runtime was interrupted: run the setup + hardware cells, then this cell.
 import glob, json
@@ -248,6 +256,18 @@ def main() -> None:
             code(PREPARE),
             code(GPU1_TRAIN),
             code(GPU1_REPORT),
+        ],
+        "kaggle/novarq_d2_kaggle.ipynb": [
+            md(
+                "# NOVARQ diagnostic D-2 - can the memory store an exact fact?\n\n"
+                + intro
+                + "\n\nSettings: Accelerator = GPU T4, Internet = on. Click **Run All**."
+            ),
+            code(SETUP),
+            code(HARDWARE),
+            code("SMOKE = False"),
+            code(PREPARE),
+            code(D2_RUN),
         ],
         "colab/novarq_train_colab.ipynb": [
             md("# NOVARQ RIM-1 - Colab training\n\n" + intro + "\n\nRuntime > Change runtime type > T4 GPU."),
