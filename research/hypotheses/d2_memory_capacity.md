@@ -31,3 +31,25 @@ story-heavy mixture hid the signal, or the memory write/read path cannot bind a 
 A (no memory) must stay ≤ 0.05 across segments. Otherwise the task leaks and D-2 is void.
 
 Limits: one seed. A failure shows this budget and optimiser did not find a solution, not that none exists.
+
+## Result (2026-12-26, Kaggle T4, seed 1234)
+
+Copied from the notebook output pasted by the founder. `d2_results.json` is not in the repository.
+
+| model | same-segment EM | cross-segment EM | reading by the rule above |
+|---|---|---|---|
+| A baseline | 0.000 | 0.000 | control ok (no leakage) |
+| B memory | 0.005 | 0.001 | invalid: task format not learned |
+| C RIM | 0.995 | 0.001 | memory does **not** carry exact facts at this budget |
+
+Chance is 0.001. All cross-segment variants and distances are at chance for all three models.
+
+**Caveats (noticed after the run, not part of the pre-registered rule).**
+* RIM's same-segment EM was 0.06 at step 3,500 and 1.00 at step 4,000. It learned the copy skill in the
+  last 500 steps, so it had almost no time to then learn cross-segment retrieval. The budget was too
+  short for a strong conclusion.
+* The baseline also failed to learn the same-segment task, so the leakage control is weak.
+* One of two memory models gave a usable result, from one seed.
+
+GPU1 points the same way (models with same-segment EM 1.0 stayed at chance across segments, with a
+story-heavy mixture), but D-2 on its own does not settle it.
