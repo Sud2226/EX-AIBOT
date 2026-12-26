@@ -25,8 +25,8 @@ def code(text: str) -> dict[str, object]:
 
 SETUP = f"""
 BRANCH = {BRANCH!r}  # until the NOVARQ pull request is merged use "claude/project-thread-kdiz38"
-# Fresh-runtime setup. The repository is private: on Kaggle add a GitHub token as a *Secret*
-# named GITHUB_TOKEN; on Colab use the key icon (Secrets). Never paste a token into a cell.
+# Fresh-runtime setup. A public repository needs no token. For a private one, on Kaggle add a GitHub
+# token as a *Secret* named GITHUB_TOKEN; on Colab use the key icon (Secrets). Never paste a token into a cell.
 import os, subprocess, sys
 token = None
 try:
@@ -39,10 +39,17 @@ except Exception:
     except Exception:
         token = os.environ.get("GITHUB_TOKEN")
 url = "{REPO}" if not token else "{REPO}".replace("https://", f"https://x-access-token:{{token}}@")
-if not os.path.isdir("EX-AIBOT"):
-    subprocess.run(["git", "clone", "--depth", "1", "--branch", BRANCH, url, "EX-AIBOT"], check=True)
-os.chdir("EX-AIBOT")
+if os.path.basename(os.getcwd()) != "EX-AIBOT":  # safe to re-run this cell
+    if not os.path.isdir("EX-AIBOT"):
+        subprocess.run(["git", "clone", "--depth", "1", "--branch", BRANCH, url, "EX-AIBOT"], check=True)
+    os.chdir("EX-AIBOT")
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", "."], check=True)
+# A running kernel does not pick up a fresh editable install, so make the package importable now.
+src = os.path.abspath("src")
+if src not in sys.path:
+    sys.path.insert(0, src)
+import importlib; importlib.invalidate_caches()
+import novarq; print("novarq imported from", os.path.dirname(novarq.__file__))
 """
 
 HARDWARE = """
