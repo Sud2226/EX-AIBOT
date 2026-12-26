@@ -109,7 +109,7 @@ cfg = dataclasses.replace(
 cfg = fit_config_to_hardware(cfg, info)   # device, mixed precision and micro-batch for this GPU/CPU
 cfg.validate()
 print(json.dumps(cfg.to_dict()["train"], indent=2))
-trainer = Trainer(cfg, registry_path=ART / "registry" / "experiments.sqlite")
+trainer = Trainer(cfg, registry_path=ART / "registry" / "experiments.sqlite", progress=True)
 print("parameters:", f"{trainer.param_count:,}")
 result = trainer.train(resume=True)   # resumes automatically from the last valid checkpoint
 print(result)
@@ -156,9 +156,10 @@ for name in RUNS:
     run_dir = ART / "runs" / cfg.run_name
     run_dirs.append(run_dir)
     status = json.load(open(run_dir / "status.json")) if (run_dir / "status.json").exists() else {}
+    print(f"=== {cfg.run_name} ({len(run_dirs)}/{len(RUNS)}): {status.get('status', 'new')}", flush=True)
     if status.get("status") != "completed":
         t0 = time.time()
-        result = Trainer(cfg, registry_path=registry).train(resume=True)
+        result = Trainer(cfg, registry_path=registry, progress=True).train(resume=True)
         print(f"{cfg.run_name}: {result.status} at step {result.final_step}, val_loss={result.val_loss:.4f}, "
               f"{(time.time() - t0) / 60:.1f} min")
         if result.status != "completed":

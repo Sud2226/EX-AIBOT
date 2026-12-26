@@ -170,3 +170,15 @@ def test_evaluation_lab_on_trained_checkpoint(prepared: dict[str, Path], tmp_pat
     assert report["language_modeling"]["perplexity"] > 1
     assert "recall/single/d1" in items and "reasoning/arith" in items
     assert 0.0 <= report["memory_and_reasoning"]["summary"]["cross_segment_exact_match"] <= 1.0
+
+
+def test_progress_lines_printed_only_when_enabled(
+    prepared: dict[str, Path], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    cfg = tiny_experiment(prepared, tmp_path, "t-quiet", "rim", steps=4)
+    Trainer(cfg, _reg(tmp_path)).train()
+    assert capsys.readouterr().out == ""
+    cfg = tiny_experiment(prepared, tmp_path, "t-progress", "rim", steps=4)
+    Trainer(cfg, _reg(tmp_path), progress=True).train()
+    out = capsys.readouterr().out
+    assert "[t-progress] train step 1/4" in out and "[t-progress] eval step 4/4 | val_loss" in out
