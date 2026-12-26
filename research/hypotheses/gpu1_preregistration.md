@@ -51,4 +51,4 @@ would be reported as a defect.
 
 ## Deviations
 
-None yet.
+None in the design. The run was done in an interactive Kaggle session, not a background commit. The tables were copied from the printed notebook output (2026-12-26). Results: [`research/reports/gpu1_results.md`](../reports/gpu1_results.md).
