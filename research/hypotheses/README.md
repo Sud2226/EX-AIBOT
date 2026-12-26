@@ -8,3 +8,6 @@
 | H4 | ACT helps at matched parameters | exploratory | inconclusive: −0.004 nats, 1 seed, halting collapsed to about 1.16 iterations |
 | H-engine-1 | Doubling the recall-document share (0.25 to 0.5) at the same budget makes retrieval learnable | engine-generated | **rejected** by the engine (Δ EM = −0.002, CI [−0.004, 0.000]) |
 | D-1 | The recall task is learnable by this pipeline at all | diagnostic | **yes**: 2-layer model, recall-only data, EM 0.975 after 1,500 steps × 32 (`scripts/diagnostics/within_recall_learnability.py`) |
+| G1 | GPU1: B and C beat A by ≥ 0.20 cross-segment recall EM (test, both seeds), gated on A's same-segment EM ≥ 0.50 | confirmatory | pre-registered 2026-12-26 ([gpu1_preregistration.md](gpu1_preregistration.md)), not yet run |
+| G2 | GPU1: C's test CE ≤ A + 0.03 nats | confirmatory | pre-registered, not yet run |
+| G3 | GPU1: C ≥ B on recall EM and CE | exploratory | pre-registered, not yet run |

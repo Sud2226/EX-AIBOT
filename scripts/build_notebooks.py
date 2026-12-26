@@ -74,6 +74,7 @@ except ImportError:
 
 SMOKE = """
 SMOKE = True  # True: tiny subset, finishes in a few minutes. False: full RIM-0 data (needs ~1 GB disk).
+RUN = "gpu1_rim_s1234"  # config used when SMOKE = False (see configs/gpu1_*.json and configs/rim0_*.json)
 """
 
 PREPARE = """
@@ -92,7 +93,7 @@ from novarq.config import load_experiment_config
 from novarq.training.runtime import fit_config_to_hardware
 from novarq.training.trainer import Trainer
 
-CONFIG = "configs/smoke_rim.json" if SMOKE else "configs/rim0_rim.json"   # or rim0_baseline.json / rim0_memory.json
+CONFIG = "configs/smoke_rim.json" if SMOKE else f"configs/{RUN}.json"
 cfg = load_experiment_config(CONFIG)
 cfg = dataclasses.replace(
     cfg,
@@ -123,6 +124,64 @@ CHAT = """
 import subprocess, sys
 subprocess.run([sys.executable, "-m", "novarq.chat", "--checkpoint", str(run_dir), "--tokenizer", str(tok_dir),
                 "--prompt", "Once upon a time, Lily found a red box.", "--seed", "0"], check=True)
+"""
+
+GPU1_RUNS = """
+# GPU iteration 1 (pre-registered: research/hypotheses/gpu1_preregistration.md). Runs train one after another;
+# a re-run skips finished runs and resumes an interrupted one from its last valid checkpoint.
+RUNS = ["gpu1_baseline_s1234", "gpu1_memory_s1234", "gpu1_rim_s1234",
+        "gpu1_baseline_s2025", "gpu1_memory_s2025", "gpu1_rim_s2025"]
+SMOKE = False
+"""
+
+GPU1_TRAIN = """
+import dataclasses, json, os, subprocess, sys, time
+from novarq.config import load_experiment_config
+from novarq.training.runtime import fit_config_to_hardware
+from novarq.training.trainer import Trainer
+
+registry = ART / "registry" / "experiments.sqlite"
+run_dirs = []
+for name in RUNS:
+    cfg = load_experiment_config(f"configs/{name}.json")
+    cfg = dataclasses.replace(cfg, data=dataclasses.replace(cfg.data, prepared_dir=str(data_dir)),
+                              tokenizer_dir=str(tok_dir), output_root=str(ART / "runs"))
+    cfg = fit_config_to_hardware(cfg, info)
+    cfg.validate()
+    run_dir = ART / "runs" / cfg.run_name
+    run_dirs.append(run_dir)
+    status = json.load(open(run_dir / "status.json")) if (run_dir / "status.json").exists() else {}
+    if status.get("status") != "completed":
+        t0 = time.time()
+        result = Trainer(cfg, registry_path=registry).train(resume=True)
+        print(f"{cfg.run_name}: {result.status} at step {result.final_step}, val_loss={result.val_loss:.4f}, "
+              f"{(time.time() - t0) / 60:.1f} min")
+        if result.status != "completed":
+            raise RuntimeError(f"{cfg.run_name} did not complete: {result.error}")
+    for split in ("val", "test"):   # test = final confirmatory evaluation (pre-registered)
+        if not (run_dir / "eval" / f"report_{split}.json").exists():
+            subprocess.run([sys.executable, "scripts/evaluate.py", "--run", str(run_dir), "--split", split,
+                            "--registry", str(registry)], check=True)
+print("all runs trained and evaluated")
+"""
+
+GPU1_REPORT = """
+import shutil, subprocess, sys
+res = ART / "results"
+res.mkdir(parents=True, exist_ok=True)
+for split in ("val", "test"):
+    subprocess.run([sys.executable, "scripts/compare_runs.py", "--split", split, "--prefix", "gpu1",
+                    "--runs", *map(str, run_dirs),
+                    "--out", str(res / f"gpu1_comparison_{split}")], check=True)
+# Results bundle WITHOUT checkpoints or training data: configs, metrics, eval reports, comparison tables.
+bundle = ART / "gpu1_results"
+shutil.rmtree(bundle, ignore_errors=True)
+for d in run_dirs:
+    shutil.copytree(d, bundle / d.name, ignore=shutil.ignore_patterns("checkpoints"))
+shutil.copytree(res, bundle / "results")
+zip_path = shutil.make_archive("/kaggle/working/gpu1_results", "zip", bundle)
+print("download from the Output tab:", zip_path)
+print(open(res / "gpu1_comparison_test.md").read())
 """
 
 RESUME = """
@@ -169,6 +228,21 @@ def main() -> None:
             code(EVAL),
             code(CHAT),
         ],
+        "kaggle/novarq_gpu1_kaggle.ipynb": [
+            md(
+                "# NOVARQ GPU iteration 1 - Kaggle\n\n"
+                + intro
+                + "\n\nTrains the pre-registered matched comparison (baseline, memory, RIM; 2 seeds) and evaluates it."
+                " Settings: Accelerator = GPU T4, Internet = on. Use **Save Version > Save & Run All (Commit)**"
+                " so the run continues in the background and its output is kept."
+            ),
+            code(SETUP),
+            code(HARDWARE),
+            code(GPU1_RUNS),
+            code(PREPARE),
+            code(GPU1_TRAIN),
+            code(GPU1_REPORT),
+        ],
         "colab/novarq_train_colab.ipynb": [
             md("# NOVARQ RIM-1 - Colab training\n\n" + intro + "\n\nRuntime > Change runtime type > T4 GPU."),
             code(COLAB_DRIVE),
@@ -197,7 +271,7 @@ def main() -> None:
             code(HARDWARE),
             code(SMOKE),
             code(
-                "CONFIG_RUN = 'smoke-rim' if SMOKE else 'rim0-rim-s1234'\nfrom types import SimpleNamespace\ncfg = SimpleNamespace(run_name=CONFIG_RUN)\ntok_dir = ART / ('tokenizer/smoke' if SMOKE else 'tokenizer/novarq-tokenizer-1')"
+                "CONFIG_RUN = 'smoke-rim' if SMOKE else RUN.replace('_', '-')\nfrom types import SimpleNamespace\ncfg = SimpleNamespace(run_name=CONFIG_RUN)\ntok_dir = ART / ('tokenizer/smoke' if SMOKE else 'tokenizer/novarq-tokenizer-1')"
             ),
             code(EVAL),
             code(CHAT),

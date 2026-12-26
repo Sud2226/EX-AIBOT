@@ -17,9 +17,9 @@ from typing import Any
 from novarq.evaluation.stats import mcnemar_exact, paired_bootstrap, seed_summary
 
 PAIRS = [
-    ("rim0-baseline-{s}", "rim0-memory-{s}"),
-    ("rim0-baseline-{s}", "rim0-rim-{s}"),
-    ("rim0-memory-{s}", "rim0-rim-{s}"),
+    ("{p}-baseline-{s}", "{p}-memory-{s}"),
+    ("{p}-baseline-{s}", "{p}-rim-{s}"),
+    ("{p}-memory-{s}", "{p}-rim-{s}"),
 ]
 
 
@@ -39,11 +39,12 @@ def main() -> None:
     ap.add_argument("--split", default="test", choices=["val", "test"])
     ap.add_argument("--runs", nargs="*")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--prefix", default="rim0", help="run-name prefix of the matched comparison (rim0, gpu1, ...)")
     args = ap.parse_args()
     dirs = (
         [Path(r) for r in args.runs]
         if args.runs
-        else sorted([*Path("artifacts/runs").glob("rim0-*"), *Path("artifacts/research_sandbox/runs").glob("*")])
+        else sorted([*Path("artifacts/runs").glob(f"{args.prefix}-*"), *Path("artifacts/research_sandbox/runs").glob("*")])
     )
     data = {d.name: x for d in dirs if (x := load(d, args.split)) is not None}
     rows = []
@@ -72,7 +73,7 @@ def main() -> None:
     paired = []
     for seed in ("s1234", "s2025"):
         for a, b in PAIRS:
-            ra, rb = a.format(s=seed), b.format(s=seed)
+            ra, rb = a.format(p=args.prefix, s=seed), b.format(p=args.prefix, s=seed)
             if ra in data and rb in data:
                 ia, ib = cross_items(data[ra][1]), cross_items(data[rb][1])
                 ce_a = data[ra][0]["language_modeling"]["cross_entropy"]
@@ -88,7 +89,7 @@ def main() -> None:
                 )
     seeds: dict[str, Any] = {}
     for arch in ("baseline", "memory", "rim"):
-        runs = [r for r in rows if r["run"] in (f"rim0-{arch}-s1234", f"rim0-{arch}-s2025")]
+        runs = [r for r in rows if r["run"] in (f"{args.prefix}-{arch}-s1234", f"{args.prefix}-{arch}-s2025")]
         if runs:
             seeds[arch] = {
                 "runs": [r["run"] for r in runs],
@@ -102,7 +103,7 @@ def main() -> None:
         json.dumps({"split": args.split, "rows": rows, "paired": paired, "seeds": seeds}, indent=2) + "\n"
     )
     lines = [
-        f"## RIM-0 comparison ({args.split} split)",
+        f"## {args.prefix} comparison ({args.split} split)",
         "",
         "| run | arch | params | CE | PPL | next-tok acc | CE seg0 | CE seg1-3 | cross-seg EM [95% CI] "
         "| same-seg EM | arith acc | order acc | fwd tok/s | stability |",
